@@ -2374,7 +2374,7 @@
     data below
     请分析以数据：{{ JSON.stringify($('Microsoft SQL').all().map(i => i.json), null, 2) }}
 
-    docker run -dti --name browserless0 -p 3000:3000 --restart always browserless/chrome
+    docker run -dit --name browserless0 --restart unless-stopped -p 3000:3000 -e TOKEN=my-secret-token -e CONCURRENT=5 -e QUEUED=10 -e TIMEOUT=120000 --shm-size=2g ghcr.io/browserless/chromium:latest
     ///////////////////////////
     HTTP Request 配置
     Method:post
